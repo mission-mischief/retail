@@ -1,0 +1,10 @@
+{
+  "name": "missionmischief-retail",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": { "fetch": "node scripts/fetch-retail.js" },
+  "dependencies": {
+    "@aws-sdk/client-athena": "^3.0.0",
+    "dotenv": "^16.0.0"
+  }
+}
