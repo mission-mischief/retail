@@ -15,7 +15,10 @@ const BRAND_SUBTYPES = {
   'Best Buy': 'electronics',
   'Hobby Lobby': 'craft', 'Michaels': 'craft', 'Jo-Ann Stores': 'craft',
   'IKEA': 'home', 'HomeGoods': 'home', 'TJ Maxx': 'home',
-  'Marshalls': 'home', 'Tuesday Morning': 'home'
+  'Marshalls': 'home', 'Tuesday Morning': 'home',
+  "Dick's Sporting Goods": 'sporting_goods', 'Academy Sports + Outdoors': 'sporting_goods', 'REI': 'sporting_goods',
+  'Pottery Barn': 'home_furnishing', 'West Elm': 'home_furnishing', 'Crate and Barrel': 'home_furnishing',
+  "Sam's Club": 'big_box',
 };
 
 const QUERY = `
@@ -39,7 +42,10 @@ AND brand.names.primary IN (
   'Dollar Tree','Dollar General','Family Dollar','Five Below',
   'Best Buy',
   'Hobby Lobby','Michaels','Jo-Ann Stores',
-  'IKEA','HomeGoods','TJ Maxx','Marshalls','Tuesday Morning'
+  'IKEA','HomeGoods','TJ Maxx','Marshalls','Tuesday Morning',
+  'Dick''s Sporting Goods','Academy Sports + Outdoors','REI',
+  'Pottery Barn','West Elm','Crate and Barrel',
+  'Sam''s Club'
 )
 `;
 
