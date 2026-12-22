@@ -22,11 +22,18 @@ jobs:
           AWS_DEFAULT_REGION: us-east-1
           ATHENA_OUTPUT_BUCKET: ${{ secrets.ATHENA_OUTPUT_BUCKET }}
         run: node scripts/fetch-retail.js
+      - name: Validate record count
+        run: |
+          COUNT=$(node -e "const d=require('./data/retail.json');console.log(d.length)")
+          echo "Record count: $COUNT"
+          if [ "$COUNT" -lt 45000 ]; then
+            echo "ERROR: Only $COUNT records — expected at least 45,000. Aborting."
+            exit 1
+          fi
       - name: Update README record count
         run: |
-          COUNT=$(node -e "const d=require('./data/retail.json'); console.log(d.length);")
-          DATE=$(date -u +%Y-%m-%d)
-          sed -i "s|<!-- RECORD_COUNT_START -->.*<!-- RECORD_COUNT_END -->|<!-- RECORD_COUNT_START -->\n**Total records: $COUNT** — last updated $DATE\n<!-- RECORD_COUNT_END -->|" README.md
+          COUNT=$(node -e "const d=require('./data/retail.json');console.log(d.length)")
+          sed -i "s/<!-- RECORD_COUNT_START -->.*<!-- RECORD_COUNT_END -->/<!-- RECORD_COUNT_START -->${COUNT}<!-- RECORD_COUNT_END -->/" README.md
       - name: Commit updated data
         run: |
           git config user.name "github-actions[bot]"

@@ -8,9 +8,7 @@ Retail store location data for [Mission Mischief](https://missionmischief.online
 https://mission-mischief.github.io/retail/data/retail.json
 ```
 
-<!-- RECORD_COUNT_START -->
-**Total records: 53,666** — last updated 2026-12-16
-<!-- RECORD_COUNT_END -->
+<!-- RECORD_COUNT_START -->53666<!-- RECORD_COUNT_END -->
 
 ## Schema
 
@@ -27,20 +25,17 @@ https://mission-mischief.github.io/retail/data/retail.json
   "zip": "08210-2611",
   "lat": 39.04614119,
   "lng": -74.85390514,
-  "website": "https://www.homedepot.com/...",
   "phone": "+16094638794",
-  "verified": false,
-  "active": true,
-  "flagged": false,
-  "flagCount": 0,
-  "ratingAvg": null,
-  "ratingCount": 0,
+  "website": "https://www.homedepot.com/...",
+  "hasEvents": false,
   "overtureId": "c8645577-5b24-43cb-b108-daf89d139ea6",
-  "lastUpdated": "2025-01-01"
+  "lastUpdated": "2025-01-06"
 }
 ```
 
 ## Brands Covered
+
+> Future fields to consider: `verified`, `active`, `flagged`, `flagCount`, `ratingAvg`, `ratingCount` — for moderation and user ratings once that system is built.
 
 | Subtype | Brands |
 |---|---|

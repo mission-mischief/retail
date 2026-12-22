@@ -142,14 +142,9 @@ async function main() {
       zip: r.zip || null,
       lat: coords.lat,
       lng: coords.lng,
-      website: r.website || null,
       phone: r.phone || null,
-      verified: false,
-      active: true,
-      flagged: false,
-      flagCount: 0,
-      ratingAvg: null,
-      ratingCount: 0,
+      website: r.website || null,
+      hasEvents: false,
       overtureId: r.id || null,
       lastUpdated: today
     };
