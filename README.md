@@ -8,7 +8,7 @@ Retail store location data for [Mission Mischief](https://missionmischief.online
 https://mission-mischief.github.io/retail/data/retail.json
 ```
 
-<!-- RECORD_COUNT_START -->53666<!-- RECORD_COUNT_END -->
+<!-- RECORD_COUNT_START -->53645<!-- RECORD_COUNT_END -->
 
 ## Schema
 
