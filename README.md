@@ -1,32 +1,73 @@
 # missionmischief-retail
 
-Retail store location data for [Mission Mischief](https://github.com/mission-mischief) — powering missions that take place in hardware, shoe, dollar, electronics, craft, and home stores across the US.
+Retail store location data for [Mission Mischief](https://missionmischief.online) — powering missions at hardware stores, shoe stores, dollar stores, electronics, craft stores, home goods, sporting goods, and big box retailers across the US.
 
-Served as a static JSON feed via GitHub Pages:
+## Data Feed
+
 ```
-https://mission-mischief.github.io/missionmischief-retail/data/retail.json
+https://mission-mischief.github.io/retail/data/retail.json
+```
+
+<!-- RECORD_COUNT_START -->
+**Total records: 53,666** — last updated 2026-12-16
+<!-- RECORD_COUNT_END -->
+
+## Schema
+
+```json
+{
+  "id": "retail_nj_cape_may_court_house_the_home_depot_139ea6",
+  "name": "The Home Depot",
+  "brand": "The Home Depot",
+  "type": "retail",
+  "subtype": "hardware",
+  "address": "21 Indian Trail Rd",
+  "city": "Cape May Court House",
+  "state": "NJ",
+  "zip": "08210-2611",
+  "lat": 39.04614119,
+  "lng": -74.85390514,
+  "website": "https://www.homedepot.com/...",
+  "phone": "+16094638794",
+  "verified": false,
+  "active": true,
+  "flagged": false,
+  "flagCount": 0,
+  "ratingAvg": null,
+  "ratingCount": 0,
+  "overtureId": "c8645577-5b24-43cb-b108-daf89d139ea6",
+  "lastUpdated": "2025-01-01"
+}
 ```
 
 ## Brands Covered
 
-| Category | Brands |
+| Subtype | Brands |
 |---|---|
-| Hardware | Home Depot, Lowe's, Ace Hardware, True Value, Menards |
-| Shoe | Foot Locker, DSW, Famous Footwear, Shoe Carnival, Nike, Vans, Adidas |
-| Dollar | Dollar Tree, Dollar General, Family Dollar, Five Below |
-| Electronics | Best Buy |
-| Craft | Hobby Lobby, Michaels, Jo-Ann Stores |
-| Home | IKEA, HomeGoods, TJ Maxx, Marshalls, Tuesday Morning |
+| `hardware` | The Home Depot, Lowe's, Ace Hardware, True Value, Menards |
+| `dollar` | Dollar Tree, Dollar General, Family Dollar, Five Below |
+| `home` | IKEA, HomeGoods, TJ Maxx, Marshalls, Tuesday Morning |
+| `shoe` | Foot Locker, DSW, Famous Footwear, Shoe Carnival, Nike, Vans, Adidas |
+| `craft` | Hobby Lobby, Michaels, Jo-Ann Stores |
+| `electronics` | Best Buy |
+| `sporting_goods` | Dick's Sporting Goods, Academy Sports + Outdoors, REI |
+| `home_furnishing` | Pottery Barn, West Elm, Crate and Barrel |
+| `big_box` | Sam's Club |
 
 ## How It Works
 
-A GitHub Action runs quarterly, querying the Overture Maps Places dataset via AWS Athena and writing the results to `data/retail.json`. The feed is consumed by the Mission Mischief app to generate mission cards filtered by store category.
+A GitHub Action runs quarterly, querying the **Overture Maps Places** dataset via **AWS Athena** and writing results to `data/retail.json`. The Mission Mischief app fetches this feed, filters by player location and radius, and uses it to generate mission cards.
+
+## Refresh Schedule
+
+Quarterly — 3AM UTC on the 1st of January, April, July, October.
+Can also be triggered manually via `workflow_dispatch` in GitHub Actions.
 
 ## Data Source
 
-Location data sourced from the **[Overture Maps Foundation](https://overturemaps.org/) Places dataset**, made available under the [CDLA Permissive 2.0](https://cdla.dev/permissive-2-0/) license.
+Location data sourced from the **[Overture Maps Foundation](https://overturemaps.org/) Places dataset**, available under the [CDLA Permissive 2.0](https://cdla.dev/permissive-2-0/) license.
 
-> Overture Maps Foundation is a Linux Foundation project providing open, interoperable map data.
+> Overture Maps Foundation is a Linux Foundation project providing open, interoperable map data built from OpenStreetMap and other sources.
 
 ## License
 
